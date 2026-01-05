@@ -1,0 +1,8 @@
+# Goal
+bool rotate_in_place
+---
+# Result
+bool undocked
+---
+# Feedback
+geometry_msgs/Twist command

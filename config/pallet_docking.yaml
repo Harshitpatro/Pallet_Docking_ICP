@@ -1,0 +1,43 @@
+# Pallet Docking Configuration
+
+# Docking server parameters
+docking_server:
+  retries: 5
+  docked_distance_threshold: 0.20          # Distance in meters to consider docked
+  docked_angular_threshold: 0.15           # Angular threshold in radians
+  abort_distance: 0.40                     # Distance to start checking for bad approach
+  abort_angle: 0.10                        # Angular threshold for aborting approach
+  y_abort_threshold: 0.05                  # Lateral offset threshold for aborting
+  max_backup_distance: 1.0                 # Maximum backup distance in meters
+
+# Dock detection parameters
+dock_detection:
+  base_frame: "base_link"
+  dock_frame: "dock"
+  
+  # Template parameters (L-shaped pallet)
+  gap: 1.0                                 # Distance between L-shaped legs (meters)
+  leg_len: 0.8                            # Length of each L-shaped leg (meters)
+  step: 0.05                              # Discretization step for template (meters)
+  
+  # ICP parameters
+  max_icp_iters: 40                       # Maximum iterations for ICP
+  max_corr_dist: 0.30                     # Maximum correspondence distance
+  min_matches: 10                         # Minimum matches required
+  
+  # Cropping parameters
+  crop_rmin: 0.10                         # Minimum range (meters)
+  crop_rmax: 8.0                          # Maximum range (meters)
+  crop_xmin: -1.0                         # Minimum x crop
+  crop_xmax: 3.5                          # Maximum x crop
+  
+  # Robustness parameters
+  rmse_max: 0.12                          # Maximum RMSE for valid detection
+  min_matches_ok: 14                      # Minimum matches for good fit
+  jump_xy_max: 0.35                       # Max xy jump between frames
+  jump_yaw_max: 0.50                      # Max yaw jump between frames
+  ema_alpha: 0.25                         # Exponential moving average alpha
+  require_stable_n: 2                     # Number of stable frames required
+  
+  # Debug
+  debug_markers: true                     # Enable visualization markers

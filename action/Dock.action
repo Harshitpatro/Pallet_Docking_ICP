@@ -1,0 +1,10 @@
+# Goal
+string dock_id
+geometry_msgs/PoseStamped dock_pose
+---
+# Result
+bool docked
+---
+# Feedback
+geometry_msgs/PoseStamped dock_pose
+geometry_msgs/Twist command
